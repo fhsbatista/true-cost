@@ -1,16 +1,16 @@
-import { Manrope, Syne } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["700", "800"],
+  weight: "400",
 });
 
-const manrope = Manrope({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata = {
@@ -21,7 +21,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body className={`${syne.variable} ${manrope.variable}`}>{children}</body>
+      <body className={`${instrumentSerif.variable} ${instrumentSans.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

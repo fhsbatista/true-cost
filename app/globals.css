@@ -3,7 +3,9 @@
   --bg-1: #dfe8e2;
   --ink: #0b1210;
   --muted: #3d4a43;
-  --accent: #ff2d1a;
+  --accent: #e11d2e;
+  --accent-mid: #e6b422;
+  --accent-good: #178a4b;
   --paper: #f7faf5;
 }
 
@@ -53,11 +55,11 @@ body::before {
 
 .brand {
   margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 800;
-  font-size: clamp(3.4rem, 14vw, 8.5rem);
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 13vw, 7.75rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
   color: var(--ink);
   animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -65,10 +67,10 @@ body::before {
 .tagline {
   margin: 0;
   max-width: 28rem;
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  line-height: 1.35;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  line-height: 1.4;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 400;
   animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
 }
 
@@ -84,47 +86,69 @@ body::before {
   letter-spacing: 0.01em;
 }
 
+.chart-wrap {
+  position: relative;
+}
+
 .chart {
   width: 100%;
   height: auto;
   display: block;
   overflow: visible;
+  touch-action: none;
 }
 
 .chart-grid {
   stroke: color-mix(in oklab, var(--ink) 14%, transparent);
   stroke-width: 1;
+  pointer-events: none;
 }
 
 .chart-axis {
   fill: var(--muted);
   font-family: var(--font-body), sans-serif;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  pointer-events: none;
 }
 
 .chart-area {
   fill: url(#costFade);
   opacity: 0;
+  pointer-events: none;
   animation: fade-in 0.8s ease 1.1s forwards;
 }
 
 .chart-line {
   fill: none;
-  stroke: var(--accent);
+  stroke: url(#costLine);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
+  pointer-events: none;
   animation: draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.45s forwards;
+}
+
+.chart-hit-area {
+  cursor: crosshair;
+}
+
+.chart-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .chart-dot {
   fill: var(--bg-0);
-  stroke: var(--accent);
   stroke-width: 3;
   opacity: 0;
+  pointer-events: none;
   animation: fade-in 0.4s ease forwards;
 }
 
@@ -154,14 +178,53 @@ body::before {
 }
 
 .chart-callout {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
   font-size: 18px;
-  fill: var(--ink);
+  pointer-events: none;
 }
 
-.chart-callout-accent {
-  fill: var(--accent);
+.chart-guide {
+  stroke: color-mix(in oklab, var(--ink) 28%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  pointer-events: none;
+}
+
+.chart-active-dot {
+  fill: var(--paper);
+  stroke-width: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(11 18 16 / 18%));
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  background: color-mix(in oklab, var(--paper) 92%, white);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgb(11 18 16 / 8%);
+}
+
+.chart-tooltip strong {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.chart-tooltip span {
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
 @keyframes rise {
