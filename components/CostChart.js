@@ -49,10 +49,10 @@ function colorForCost(cost) {
   const clamped = Math.min(1, Math.max(0, t));
 
   if (clamped < 0.5) {
-    return mixHex("#e11d2e", "#e6b422", clamped / 0.5);
+    return mixHex("#e23b3b", "#e6b422", clamped / 0.5);
   }
 
-  return mixHex("#e6b422", "#178a4b", (clamped - 0.5) / 0.5);
+  return mixHex("#e6b422", "#41d298", (clamped - 0.5) / 0.5);
 }
 
 function mixHex(a, b, t) {
@@ -164,14 +164,14 @@ export default function CostChart() {
       >
         <defs>
           <linearGradient id="costLine" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#e11d2e" />
+            <stop offset="0%" stopColor="#e23b3b" />
             <stop offset="45%" stopColor="#e6b422" />
-            <stop offset="100%" stopColor="#178a4b" />
+            <stop offset="100%" stopColor="#41d298" />
           </linearGradient>
           <linearGradient id="costFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#e11d2e" stopOpacity="0.22" />
-            <stop offset="45%" stopColor="#e6b422" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#178a4b" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#e23b3b" stopOpacity="0.2" />
+            <stop offset="45%" stopColor="#e6b422" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#41d298" stopOpacity="0.1" />
           </linearGradient>
         </defs>
 

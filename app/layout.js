@@ -1,16 +1,10 @@
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: "400",
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata = {
@@ -21,9 +15,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body className={`${instrumentSerif.variable} ${instrumentSans.variable}`}>
-        {children}
-      </body>
+      <body className={figtree.variable}>{children}</body>
     </html>
   );
 }
