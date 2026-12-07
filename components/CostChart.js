@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  startTransition,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 const POINTS = [
   { months: 1, cost: 120 },
@@ -20,6 +26,7 @@ const PLOT_W = WIDTH - PAD.left - PAD.right;
 const PLOT_H = HEIGHT - PAD.top - PAD.bottom;
 const MAX_COST = 120;
 const MIN_COST = POINTS.at(-1).cost;
+const Y_TICKS = [0, 40, 80, 120];
 
 function xFor(index) {
   return PAD.left + (index / (POINTS.length - 1)) * PLOT_W;
@@ -114,20 +121,29 @@ export default function CostChart() {
     [],
   );
 
-  const linePath = coords
-    .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
-    .join(" ");
+  const linePath = useMemo(
+    () =>
+      coords
+        .map(
+          (point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`,
+        )
+        .join(" "),
+    [coords],
+  );
 
-  const areaPath = [
-    `M ${coords[0].x} ${PAD.top + PLOT_H}`,
-    ...coords.map((point) => `L ${point.x} ${point.y}`),
-    `L ${coords.at(-1).x} ${PAD.top + PLOT_H}`,
-    "Z",
-  ].join(" ");
+  const areaPath = useMemo(
+    () =>
+      [
+        `M ${coords[0].x} ${PAD.top + PLOT_H}`,
+        ...coords.map((point) => `L ${point.x} ${point.y}`),
+        `L ${coords.at(-1).x} ${PAD.top + PLOT_H}`,
+        "Z",
+      ].join(" "),
+    [coords],
+  );
 
   const first = coords[0];
   const last = coords.at(-1);
-  const yTicks = [0, 40, 80, 120];
 
   const updateTooltip = useCallback(
     (clientX, clientY) => {
@@ -141,10 +157,12 @@ export default function CostChart() {
       const sample = sampleAtX(coords, cursor.x);
       const rect = svg.getBoundingClientRect();
 
-      setTooltip({
-        ...sample,
-        left: ((sample.x / WIDTH) * rect.width),
-        top: ((sample.y / HEIGHT) * rect.height),
+      startTransition(() => {
+        setTooltip({
+          ...sample,
+          left: sample.x / WIDTH * rect.width,
+          top: sample.y / HEIGHT * rect.height,
+        });
       });
     },
     [coords],
@@ -175,7 +193,7 @@ export default function CostChart() {
           </linearGradient>
         </defs>
 
-        {yTicks.map((tick) => {
+        {Y_TICKS.map((tick) => {
           const y = yFor(tick);
           return (
             <g key={tick}>

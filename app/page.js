@@ -1,11 +1,11 @@
 import Link from "next/link";
-import ConfettiBoom from "@/components/ConfettiBoom";
+import ConfettiBoomDeferred from "@/components/ConfettiBoomDeferred";
 import CostChart from "@/components/CostChart";
 
 export default function Home() {
   return (
     <main className="construction-page">
-      <ConfettiBoom />
+      <ConfettiBoomDeferred />
       <header className="draft-header">
         <p className="draft-brand">
           <strong>TrueCost</strong>
