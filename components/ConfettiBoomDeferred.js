@@ -19,7 +19,7 @@ export default function ConfettiBoomDeferred() {
   const prefersReducedMotion = useSyncExternalStore(
     subscribePrefersReducedMotion,
     getPrefersReducedMotion,
-    () => true,
+    () => true
   );
 
   if (prefersReducedMotion) {

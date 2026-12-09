@@ -9,7 +9,8 @@ const figtree = Figtree({
 
 export const metadata = {
   title: "TrueCost",
-  description: "Descubra quanto realmente custa utilizar aquilo que você compra.",
+  description:
+    "Descubra quanto realmente custa utilizar aquilo que você compra.",
 };
 
 export default function RootLayout({ children }) {

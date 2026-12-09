@@ -25,15 +25,15 @@ Imagine que você comprou um teclado mecânico por **R$ 120,00**.
 Considerando o tempo de utilização, o custo mensal equivalente é calculado dividindo o valor da compra pela quantidade de meses de utilização.
 
 | Tempo de utilização | Custo mensal |
-|---|---:|
-| 1 mês | R$ 120,00 |
-| 2 meses | R$ 60,00 |
-| 3 meses | R$ 40,00 |
-| 6 meses | R$ 20,00 |
-| 12 meses | R$ 10,00 |
-| 24 meses | R$ 5,00 |
-| 36 meses | R$ 3,33 |
-| 48 meses | R$ 2,50 |
+| ------------------- | -----------: |
+| 1 mês               |    R$ 120,00 |
+| 2 meses             |     R$ 60,00 |
+| 3 meses             |     R$ 40,00 |
+| 6 meses             |     R$ 20,00 |
+| 12 meses            |     R$ 10,00 |
+| 24 meses            |      R$ 5,00 |
+| 36 meses            |      R$ 3,33 |
+| 48 meses            |      R$ 2,50 |
 
 ### 📊 Visualização da diluição do custo
 

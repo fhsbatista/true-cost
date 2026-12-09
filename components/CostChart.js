@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  startTransition,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { startTransition, useCallback, useMemo, useRef, useState } from "react";
 
 const POINTS = [
   { months: 1, cost: 120 },
@@ -66,10 +60,7 @@ function mixHex(a, b, t) {
   const parse = (hex) => hex.match(/\w\w/g).map((part) => parseInt(part, 16));
   const [ar, ag, ab] = parse(a);
   const [br, bg, bb] = parse(b);
-  const toHex = (value) =>
-    Math.round(value)
-      .toString(16)
-      .padStart(2, "0");
+  const toHex = (value) => Math.round(value).toString(16).padStart(2, "0");
 
   return `#${toHex(ar + (br - ar) * t)}${toHex(ag + (bg - ag) * t)}${toHex(ab + (bb - ab) * t)}`;
 }
@@ -118,17 +109,17 @@ export default function CostChart() {
         y: yFor(point.cost),
         color: colorForCost(point.cost),
       })),
-    [],
+    []
   );
 
   const linePath = useMemo(
     () =>
       coords
         .map(
-          (point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`,
+          (point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
         )
         .join(" "),
-    [coords],
+    [coords]
   );
 
   const areaPath = useMemo(
@@ -139,7 +130,7 @@ export default function CostChart() {
         `L ${coords.at(-1).x} ${PAD.top + PLOT_H}`,
         "Z",
       ].join(" "),
-    [coords],
+    [coords]
   );
 
   const first = coords[0];
@@ -160,12 +151,12 @@ export default function CostChart() {
       startTransition(() => {
         setTooltip({
           ...sample,
-          left: sample.x / WIDTH * rect.width,
-          top: sample.y / HEIGHT * rect.height,
+          left: (sample.x / WIDTH) * rect.width,
+          top: (sample.y / HEIGHT) * rect.height,
         });
       });
     },
-    [coords],
+    [coords]
   );
 
   const clearTooltip = useCallback(() => setTooltip(null), []);
@@ -204,7 +195,12 @@ export default function CostChart() {
                 y1={y}
                 y2={y}
               />
-              <text className="chart-axis" x={PAD.left - 12} y={y + 4} textAnchor="end">
+              <text
+                className="chart-axis"
+                x={PAD.left - 12}
+                y={y + 4}
+                textAnchor="end"
+              >
                 {tick === 0 ? "0" : formatBRL(tick)}
               </text>
             </g>

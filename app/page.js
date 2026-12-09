@@ -13,14 +13,17 @@ export default function Home() {
         </p>
         <span className="draft-status">Em construção</span>
       </header>
-      <section className="construction-content" aria-labelledby="construction-title">
+      <section
+        className="construction-content"
+        aria-labelledby="construction-title"
+      >
         <p className="draft-label">Nota de projeto</p>
         <h1 id="construction-title">
           O que vale a pena <span>comprar?</span>
         </h1>
         <p className="construction-copy">
-          Estamos construindo o TrueCost pra ajudar você a dar mais valor ao
-          que já comprou com seu suado dinheiro — e repensar a próxima compra.
+          Estamos construindo o TrueCost pra ajudar você a dar mais valor ao que
+          já comprou com seu suado dinheiro — e repensar a próxima compra.
         </p>
         <div className="construction-meta">
           <div className="item-count">
