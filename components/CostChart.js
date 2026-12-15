@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useCallback, useMemo, useRef, useState } from "react";
+import { startTransition, useMemo, useRef, useState } from "react";
 
 const POINTS = [
   { months: 1, cost: 120 },
@@ -136,30 +136,29 @@ export default function CostChart() {
   const first = coords[0];
   const last = coords.at(-1);
 
-  const updateTooltip = useCallback(
-    (clientX, clientY) => {
-      const svg = svgRef.current;
-      if (!svg) return;
+  function updateTooltip(clientX, clientY) {
+    const svg = svgRef.current;
+    if (!svg) return;
 
-      const point = svg.createSVGPoint();
-      point.x = clientX;
-      point.y = clientY;
-      const cursor = point.matrixTransform(svg.getScreenCTM().inverse());
-      const sample = sampleAtX(coords, cursor.x);
-      const rect = svg.getBoundingClientRect();
+    const point = svg.createSVGPoint();
+    point.x = clientX;
+    point.y = clientY;
+    const cursor = point.matrixTransform(svg.getScreenCTM().inverse());
+    const sample = sampleAtX(coords, cursor.x);
+    const rect = svg.getBoundingClientRect();
 
-      startTransition(() => {
-        setTooltip({
-          ...sample,
-          left: (sample.x / WIDTH) * rect.width,
-          top: (sample.y / HEIGHT) * rect.height,
-        });
+    startTransition(() => {
+      setTooltip({
+        ...sample,
+        left: (sample.x / WIDTH) * rect.width,
+        top: (sample.y / HEIGHT) * rect.height,
       });
-    },
-    [coords]
-  );
+    });
+  }
 
-  const clearTooltip = useCallback(() => setTooltip(null), []);
+  function clearTooltip() {
+    setTooltip(null);
+  }
 
   return (
     <div className="chart-wrap">

@@ -4,3 +4,6 @@ out
 build
 coverage
 package-lock.json
+.agents
+.claude
+skills-lock.json
