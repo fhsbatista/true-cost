@@ -1,14 +1,8 @@
-import { useState } from "react";
 import Link from "next/link";
 import ConfettiBoomDeferred from "@/components/ConfettiBoomDeferred";
 import CostChart from "@/components/CostChart";
 
 export default function Home() {
-  const [, setCiLintTrap] = useState(0);
-  setCiLintTrap(1);
-
-  const ciPrettierTrap={ foo:    "bar",baz:1 };
-
   return (
     <main className="construction-page">
       <ConfettiBoomDeferred />
